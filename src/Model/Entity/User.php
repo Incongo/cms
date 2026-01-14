@@ -1,7 +1,9 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Model\Entity;
+
 use Authentication\PasswordHasher\DefaultPasswordHasher; // Add this line
 use Cake\ORM\Entity;
 
@@ -29,6 +31,7 @@ class User extends Entity
      */
     protected array $_accessible = [
         'email' => true,
+        'name' => true,
         'password' => true,
         'created' => true,
         'modified' => true,

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\User $user
@@ -8,8 +9,12 @@
     <aside class="column">
         <div class="side-nav">
             <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('Edit User'), ['action' => 'edit', $user->id], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete User'), ['action' => 'delete', $user->id], ['confirm' => __('Are you sure you want to delete # {0}?', $user->id), 'class' => 'side-nav-item']) ?>
+            <?php if ($this->request->getAttribute('identity')->can('edit', $user)): ?>
+                <?= $this->Html->link(__('Edit User'), ['action' => 'edit', $user->id], ['class' => 'side-nav-item']) ?>
+            <?php endif; ?>
+            <?php if ($this->request->getAttribute('identity')->can('delete', $user)): ?>
+                <?= $this->Form->postLink(__('Delete User'), ['action' => 'delete', $user->id], ['confirm' => __('Are you sure you want to delete # {0}?', $user->id), 'class' => 'side-nav-item']) ?>
+            <?php endif; ?>
             <?= $this->Html->link(__('List Users'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
             <?= $this->Html->link(__('New User'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
         </div>
@@ -38,43 +43,43 @@
             <div class="related">
                 <h4><?= __('Related Articles') ?></h4>
                 <?php if (!empty($user->articles)) : ?>
-                <div class="table-responsive">
-                    <table>
-                        <tr>
-                            <th><?= __('Id') ?></th>
-                            <th><?= __('Title') ?></th>
-                            <th><?= __('Slug') ?></th>
-                            <th><?= __('Body') ?></th>
-                            <th><?= __('Published') ?></th>
-                            <th><?= __('Created') ?></th>
-                            <th><?= __('Modified') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
-                        </tr>
-                        <?php foreach ($user->articles as $article) : ?>
-                        <tr>
-                            <td><?= h($article->id) ?></td>
-                            <td><?= h($article->title) ?></td>
-                            <td><?= h($article->slug) ?></td>
-                            <td><?= h($article->body) ?></td>
-                            <td><?= h($article->published) ?></td>
-                            <td><?= h($article->created) ?></td>
-                            <td><?= h($article->modified) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'Articles', 'action' => 'view', $article->id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'Articles', 'action' => 'edit', $article->id]) ?>
-                                <?= $this->Form->postLink(
-                                    __('Delete'),
-                                    ['controller' => 'Articles', 'action' => 'delete', $article->id],
-                                    [
-                                        'method' => 'delete',
-                                        'confirm' => __('Are you sure you want to delete # {0}?', $article->id),
-                                    ]
-                                ) ?>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </table>
-                </div>
+                    <div class="table-responsive">
+                        <table>
+                            <tr>
+                                <th><?= __('Id') ?></th>
+                                <th><?= __('Title') ?></th>
+                                <th><?= __('Slug') ?></th>
+                                <th><?= __('Body') ?></th>
+                                <th><?= __('Published') ?></th>
+                                <th><?= __('Created') ?></th>
+                                <th><?= __('Modified') ?></th>
+                                <th class="actions"><?= __('Actions') ?></th>
+                            </tr>
+                            <?php foreach ($user->articles as $article) : ?>
+                                <tr>
+                                    <td><?= h($article->id) ?></td>
+                                    <td><?= h($article->title) ?></td>
+                                    <td><?= h($article->slug) ?></td>
+                                    <td><?= h($article->body) ?></td>
+                                    <td><?= h($article->published) ?></td>
+                                    <td><?= h($article->created) ?></td>
+                                    <td><?= h($article->modified) ?></td>
+                                    <td class="actions">
+                                        <?= $this->Html->link(__('View'), ['controller' => 'Articles', 'action' => 'view', $article->slug]) ?>
+                                        <?= $this->Html->link(__('Edit'), ['controller' => 'Articles', 'action' => 'edit', $article->slug]) ?>
+                                        <?= $this->Form->postLink(
+                                            __('Delete'),
+                                            ['controller' => 'Articles', 'action' => 'delete', $article->slug],
+                                            [
+                                                'method' => 'delete',
+                                                'confirm' => __('Are you sure you want to delete # {0}?', $article->slug),
+                                            ]
+                                        ) ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </table>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>
