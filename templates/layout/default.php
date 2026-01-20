@@ -39,7 +39,7 @@ $user = $this->getRequest()->getAttribute('identity');
                 <a href="<?= $this->Url->build('/users/logout'); ?>">Cerrar sesión</a>
             <?php else: ?>
                 <a href="<?= $this->Url->build('/users/login'); ?>">Iniciar sesión</a>
-                <a href="<?= $this->Url->build('/users/register'); ?>">Registrarse</a>
+                <a href="<?= $this->Url->build('/users/add'); ?>">Registrarse</a>
             <?php endif; ?>
         </div>
     </nav>
